@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero, { Wrap } from "./PageHero";
 import BoardList, { type Item } from "./BoardList";
+import LiveList from "./LiveList";
 import { ArrowUpRight, Download, Play } from "./Icons";
 import { BOARDS, board, boardsOf, cover, fmtDate, href, niceTitle, asset, ytThumb, type Section, type BoardMeta, type Post } from "@/lib/data";
 import { bookOf } from "@/lib/bible";
@@ -131,7 +132,7 @@ export function BoardPage({ section, slug }: { section: Section; slug: string })
           ))}
         </div>
       </PageHero>
-      <Wrap className="pb-32"><BoardList items={items} kind={m.kind} filters={m.section === "tv"} /></Wrap>
+      <Wrap className="pb-32"><LiveList code={m.code} name={m.name} items={items} kind={m.kind} filters={m.section === "tv"} /></Wrap>
     </>
   );
 }
