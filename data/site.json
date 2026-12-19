@@ -45,16 +45,6 @@
    "group": "부목사",
    "members": [
     {
-     "name": "장동휘 목사",
-     "role": "총괄",
-     "email": "jjang0403@gmail.com",
-     "photo": "media/static/man/jdh.webp",
-     "sermons": {
-      "board": "worship01_3",
-      "code": "53"
-     }
-    },
-    {
      "name": "민상덕 목사",
      "role": "수석, 목양A팀장, 10교구",
      "email": "msd813@hanmail.net",
