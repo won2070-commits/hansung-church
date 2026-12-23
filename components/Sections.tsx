@@ -145,7 +145,6 @@ export function PostPage({ section, slug, seq }: { section: Section; slug: strin
   if (i < 0) notFound();
   const p = posts[i]; const t = niceTitle(p, m);
   const newer = posts[i - 1]; const older = posts[i + 1];
-  const official = `https://www.hansungchurch.com/EZ/rb/view.asp?seq=${p.seq}&BoardModule=${m.section === "tv" ? "Media" : "Board"}&tbcode=${m.code}`;
   return (
     <article className="pb-32">
       <header className="mx-auto max-w-5xl px-6 pb-12 pt-36 sm:px-8 sm:pt-44">
@@ -174,7 +173,7 @@ export function PostPage({ section, slug, seq }: { section: Section; slug: strin
 
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
         {p.body && <div className="prose-post" dangerouslySetInnerHTML={{ __html: p.body }} />}
-        {!p.body && !p.youtube[0] && <p className="rounded-none border border-dust bg-white p-8 text-slate">이 글은 영상 또는 본문이 옮겨지지 않았습니다. <a className="text-orange underline" href={official} target="_blank" rel="noopener">공식 게시판에서 보기</a></p>}
+        {!p.body && !p.youtube[0] && <p className="rounded-none border border-dust bg-white p-8 text-slate">이 글은 제목과 날짜만 남아 있습니다.</p>}
 
         {p.files.length > 0 && (
           <div className="mt-12 rounded-none border border-dust bg-white p-6">
@@ -193,7 +192,6 @@ export function PostPage({ section, slug, seq }: { section: Section; slug: strin
         </nav>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
           <Link href={href(m)} className="pill pill-ink">{m.name} 목록</Link>
-          <a href={official} target="_blank" rel="noopener" className="text-sm text-slate hover:text-orange">공식 게시판 원문 ↗</a>
         </div>
       </div>
     </article>

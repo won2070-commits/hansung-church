@@ -66,7 +66,7 @@ def main():
     site['live'] = {'lines': [x for x in lines(lv)[1:] if '자체생방송' not in x and '코로나' not in x],
                     'youtube': 'https://www.youtube.com/@happypeople7094/streams'}
     site['happy'] = {'lines': lines(page('/html/sub05/01.asp'))[1:],
-                     'links': [['행축ON','https://www.hansungchurch.com/newlife/main.asp'],['행복매뉴얼','https://heyzine.com/flip-book/11759ae7a5.html'],['행축아카데미','http://www.happymaker.academy/html/main.asp'],['가을행축','http://www.hansungchurch.com/newlife/main.asp']]}
+                     'links': [['행복매뉴얼','https://heyzine.com/flip-book/11759ae7a5.html'],['행축연구소','https://www.happymaker.academy/']]}
     m = get('https://www.hansungchurch.com/html/main.asp')
     site['home'] = {'slides': [local('/upload_data/TP/contents/' + u, 'static') for u in dict.fromkeys(re.findall(r'MainSlides/[^"\'\s)]+', m))],
                     'video': 'BiXGPp8r38c'}

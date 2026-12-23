@@ -110,7 +110,7 @@ export default function Write({ names }: { names: string[] }) {
     <div className="mx-auto max-w-md px-6 pb-32 pt-44">
       <p className="eyebrow mb-5">Staff</p>
       <h1 className="h-display text-[clamp(2rem,5vw,3rem)]">글 올리기</h1>
-      <p className="mt-6 text-slate">교역자에게 알려 드린 암호를 한 번만 넣으시면, 이 기기에서는 다시 묻지 않습니다.</p>
+      <p className="mt-6 text-slate">암호를 한 번만 넣으시면, 이 기기에서는 다시 묻지 않습니다.</p>
       <form className="mt-8 space-y-3" onSubmit={(e) => { e.preventDefault(); login(); }}>
         <label className="block"><L>암호</L>
           <input type="password" value={tryPw} onChange={(e) => setTryPw(e.target.value)} className={box} autoFocus /></label>

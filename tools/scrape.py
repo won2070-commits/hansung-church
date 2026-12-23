@@ -75,6 +75,15 @@ def local(url, code, label=''):
             print('  ! media fail', u, e, file=sys.stderr); return u
     return rel
 
+# 옛 홈페이지(2026-12 닫힘) 안으로 걸린 링크를 새 홈페이지의 같은 쪽으로
+OLD_LINKS = [('/html/sub01/05.asp', '/giving/')]
+
+def fix_old_links(s):
+    for old, new in OLD_LINKS:
+        s = re.sub(r'https?://(?:www\.)?hansungchurch\.com' + re.escape(old) + r'[^"\']*', new, s)
+    return s
+
+
 def post(code, mod, seq):
     s = get(f'{BASE}/EZ/rb/view.asp?seq={seq}&BoardModule={mod}&tbcode={code}')
     title = txt(re.search(r'id="bo_v_title">(.*?)</h4>', s, re.S).group(1))
@@ -104,6 +113,7 @@ def localize(p, code):
     body = re.sub(r'\s(style|class|width|height|align|face|color|size)="[^"]*"', '', body)
     body = re.sub(r'</?(font|span)[^>]*>', '', body)
     body = re.sub(r'<p>\s*(<br>)?\s*</p>', '', body).strip()
+    body = fix_old_links(body)
     p['body'] = body; p['images'] = imgs
     for f in p['files']:
         f['url'] = local(f['url'], code, f['name'])

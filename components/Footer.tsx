@@ -55,7 +55,7 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <p className="mt-8 text-xs text-canvas/35">© {new Date().getFullYear()} HANSUNG PRESBYTERIAN CHURCH. <a className="underline" href="https://www.hansungchurch.com/html/sub00/privacy.asp" target="_blank" rel="noopener">개인정보처리방침</a> · <Link className="underline" href="/write/">교역자 글 올리기</Link></p>
+        <p className="mt-8 text-xs text-canvas/35">© {new Date().getFullYear()} HANSUNG PRESBYTERIAN CHURCH. <Link className="underline" href="/privacy/">개인정보처리방침</Link> · <Link className="underline" href="/write/">글 올리기</Link></p>
       </div>
     </footer>
   );

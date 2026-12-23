@@ -1,4 +1,4 @@
-# main에 push하면 정적 사이트를 빌드해 GitHub Pages(won2070-commits.github.io/hansung-church)에 배포
+# main에 push하면 정적 사이트를 빌드해 GitHub Pages에 배포한다. 주소는 hansungchurch.com (public/CNAME)
 name: Deploy to GitHub Pages
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build:pages
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
