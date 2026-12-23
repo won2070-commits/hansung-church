@@ -21,17 +21,22 @@ BOARDS = {  # code: (module, 이름, 그룹)
  'intro04': ('Board', '교회주보', 'about'), 'gallery01': ('Board', '갤러리H', 'about'),
 }
 
-def get(url, binary=False, tries=3):
+def get(url, binary=False, tries=5):
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            h = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'}
+            if 'download.asp' in url:  # 첨부는 Referer 없으면 403
+                h['Referer'] = BASE + '/EZ/rb/'
+            req = urllib.request.Request(url, headers=h)
             raw = urllib.request.urlopen(req, timeout=30).read()
             if binary: return raw
             try: return raw.decode('utf-8')
             except UnicodeDecodeError: return raw.decode('cp949', 'replace')
         except Exception as e:
+            code = getattr(e, 'code', None)
+            if code in (404, 403, 401): raise          # 없는 파일은 바로 넘어간다
             if i == tries - 1: raise
-            time.sleep(2)
+            time.sleep((5, 20, 60, 120)[min(i, 3)])    # 서버가 끊으면 쉬었다 다시
 
 def ymd(s):
     s = s.strip()
