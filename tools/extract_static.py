@@ -2,6 +2,7 @@
 예배시간표는 JS로 그려지는 페이지라 WORSHIP 상수에 2026-10-07 브라우저 확인본을 둔다."""
 import re, json, html, os
 from scrape import get, local, txt, ROOT
+from people import PEOPLE   # 섬기는 이들: 2026-12-27 주보 기준(공식 홈페이지가 닫혀 긁어올 수 없다)
 
 def page(path):
     s = get('https://www.hansungchurch.com' + path)
@@ -43,8 +44,8 @@ def main():
     g = lines(page('/html/sub01/01.asp'))
     site['greeting'] = {'credentials': [x.replace('겸임교수', '겸임교수 역임') if x.endswith('겸임교수') else x for x in g[1:5]],
                         'headline': g[5], 'paragraphs': g[6:]}
-    site['pastors'] = people('/html/sub01/02.asp', 'man')
-    site['stewards'] = people('/html/sub01/02_2.asp', 'people')
+    site['pastors'] = PEOPLE['pastors']
+    site['stewards'] = PEOPLE['stewards']
     site['worship'] = WORSHIP
     gv = page('/html/sub01/05.asp')
     accts = re.findall(r'<(?:p|h\d|span|div)[^>]*>\s*([^<]{2,12})\s*</(?:p|h\d|span|div)>\s*(?:<[^>]+>\s*)*?([\d-]{9,})', gv)
