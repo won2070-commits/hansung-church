@@ -35,7 +35,7 @@ PEOPLE = {
    {'name': '김신영 목사', 'role': '2교구', 'email': 'oratio0108@gmail.com', 'photo': 'media/static/man/ksy.webp', 'sermons': None},
    {'name': '조경남 목사', 'role': '청년부, 멀티부(부)', 'email': 'joystyle91@gmail.com', 'photo': 'media/static/man/jkn.webp', 'sermons': None},
    {'name': '이지운 목사', 'role': '청년부, 예배부(부)', 'email': 'wldns3752@gmail.com', 'photo': 'media/static/man/ljw.webp', 'sermons': None},
-   {'name': '김예훈 목사', 'role': '청년부, 예식부(부)', 'email': 'yehoon911@gmail.com', 'photo': 'media/static/man/00.webp', 'sermons': None},
+   {'name': '김예훈 목사', 'role': '청년부, 예식부(부)', 'email': 'yehoon911@gmail.com', 'photo': 'media/static/man/kimyehoon.webp', 'sermons': None},
    {'name': '장성경 목사', 'role': '중등부, 예배부(부)', 'email': 'dndql941022@gmail.com', 'photo': 'media/static/man/00.webp', 'sermons': None},
    {'name': '조웅비 목사', 'role': '청년부', 'email': 'dndql941022@gmail.com', 'photo': 'media/static/man/jwb.webp', 'sermons': None},
   ]},
@@ -48,7 +48,7 @@ PEOPLE = {
    {'name': '이문명 전도사', 'role': '중국어예배부', 'email': 'wenming226@hanmail.net', 'photo': 'media/static/man/leemunmyeong.webp', 'sermons': None},
    {'name': '신미영 전도사', 'role': '유치부', 'email': '', 'photo': 'media/static/man/smy.webp', 'sermons': None},
    {'name': '류세현 전도사', 'role': '초등부', 'email': 'qazwsxlel@naver.com', 'photo': 'media/static/man/rsh.webp', 'sermons': None},
-   {'name': '김지환 전도사', 'role': '청년부', 'email': 'jihwantim@gmail.com', 'photo': 'media/static/man/00.webp', 'sermons': None},
+   {'name': '김지환 전도사', 'role': '청년부', 'email': 'jihwantim@gmail.com', 'photo': 'media/static/man/kimjihwan.webp', 'sermons': None},
    {'name': '이예지 전도사', 'role': '영아부', 'email': 'tete2233@naver.com', 'photo': 'media/static/man/lyj.webp', 'sermons': None},
   ]},
   {'group': '교육 전도사', 'members': [
