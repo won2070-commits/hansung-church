@@ -25,3 +25,6 @@ official-site-replacement/
 yarn-debug.log*
 yarn-error.log*
 _drafts/
+
+# 개발 서버 로그
+_dev.log
