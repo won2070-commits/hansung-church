@@ -2,7 +2,7 @@ import PageHero, { Wrap } from "@/components/PageHero";
 import { ArrowUpRight } from "@/components/Icons";
 import { asset, site } from "@/lib/data";
 
-export const metadata = { title: "행축ON" };
+export const metadata = { title: "행축" };
 
 export default function Page() {
   const h = site().happy; const L = h.lines.map((x) => x.replace(/\s{2,}/g, " "));
@@ -15,7 +15,7 @@ export default function Page() {
   });
   return (
     <>
-      <PageHero en="Happy people festival" ghost="HAPPY" crumbs={[["행축ON", "/happy/"]]}
+      <PageHero en="Happy people festival" ghost="HAPPY" crumbs={[["행축", "/happy/"]]}
         title={<>행복한 사람들의<br /><span className="hl">축제</span>, 행축.</>}
         desc={<>{intro[0]} {intro[1]}</>}>
         <div className="flex flex-wrap gap-2">

@@ -30,7 +30,7 @@ export const MINISTRIES: Ministry[] = [
     links: [["H-빌리지 다락방 교안", "https://hansung-h-village.netlify.app/"], ["새가족 안내", "/newcomer/"], ["수요예배 말씀", "/tv/wednesday/"]] },
   { id: "mission", name: "전도·선교", en: "Mission", tagline: "행복한 사람이 행복한 세상을 만들도록, 이웃과 열방에 복음을 전합니다.",
     worship: (n) => /화요전도/.test(n), roles: ["전도", "선교", "행축"],
-    links: [["행축ON", "/happy/"], ["화요전도예배 말씀", "/tv/tuesday/"]] },
+    links: [["화요전도예배 말씀", "/tv/tuesday/"]] },
   { id: "worship", name: "예배·찬양", en: "Worship", tagline: "예배와 찬양, 새벽과 금요일 밤의 기도로 교회의 심장을 뛰게 합니다.",
     worship: (n) => /금요성령|새벽/.test(n), roles: ["예배부", "찬양", "교회음악"],
     links: [["주일찬양", "/tv/praise-sunday/"], ["금요찬양", "/tv/praise-friday/"], ["찬양대", "/tv/choir/"]] },

@@ -331,14 +331,6 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <Link href="/happy/" className="group relative overflow-hidden rounded-none bg-ink p-7 text-canvas" data-reveal>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img("hero-festival")} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-700 group-hover:scale-105" />
-            <div className="relative flex h-full flex-col justify-between">
-              <p className="eyebrow text-canvas/80">Happy festival</p>
-              <p className="text-3xl font-bold tracking-[-0.035em]">행축ON</p>
-            </div>
-          </Link>
           <Link href="/location/" className="group flex flex-col justify-between rounded-none bg-teal p-7" data-reveal>
             <p className="eyebrow">Visit</p>
             <div>
