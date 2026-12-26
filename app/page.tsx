@@ -80,7 +80,7 @@ export default function Home() {
 
   return (
     <>
-      <Hero slides={["hero-stage", "hero-festival", "hero-child", "hero-table"].map(img)} news={news} sns={s.contact.sns} />
+      <Hero slides={["hero-stage", "hero-crowd", "hero-choir", "hero-child"].map(img)} news={news} sns={s.contact.sns} />
       <ConnectToast />
 
       {/* Welcome Home — SOUL의 대형 환영 문구 + 인라인 사진 */}
