@@ -52,7 +52,7 @@ export default function Home() {
   const places = [
     { en: "Small groups", t: "다락방", d: "교구와 다락방으로 모여 삶과 말씀을 나눕니다. 다락방 교안은 H-빌리지에서 볼 수 있습니다.", h: "/ministries/#adult", cta: "교구·다락방 소개", img: img("hero-table"), ext: false },
     { en: "Next generation", t: "차세대", d: "영유아부부터 청소년부까지 주일 오전 10시와 정오에 연령별로 예배합니다. 토요일 저녁엔 더브레이크워십이 있습니다.", h: "/ministries/#nextgen", cta: "차세대 소개", img: img("kids-art"), ext: false },
-    { en: "Young adults", t: "청년", d: "토요일 저녁 7시 뉴웨이브워십과 주일 오후 3시 40분 젊은이예배에서 청년들이 함께 예배합니다.", h: "/ministries/#young", cta: "청년부 소개", img: img("praise"), ext: false },
+    { en: "Young adults", t: "청년", d: "토요일 저녁 7시 뉴웨이브워십과 주일 오후 3시 40분 젊은이예배에서 청년들이 함께 예배합니다.", h: "/ministries/#young", cta: "청년부 소개", img: img("hero-young"), ext: false },
   ];
   const strengths = [
     { t: "삶에 닿는 말씀", d: "설교학을 연구하고 가르쳐 온 도원욱 담임목사가 매주 말씀을 전합니다. 놓친 설교는 한성TV에서 언제든 다시 들을 수 있습니다.", h: "/tv/sunday/" },
