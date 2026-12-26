@@ -6,6 +6,7 @@ export type BoardMeta = { slug: string; code: string; name: string; section: Sec
 export const BOARDS: BoardMeta[] = [
   { slug: "sunday", code: "worship01_1", name: "주일설교", section: "tv", kind: "video", blurb: "도원욱 담임목사의 주일예배 말씀" },
   { slug: "wednesday", code: "worship01_3", name: "수요예배", section: "tv", kind: "video", blurb: "HUG수요오전예배와 수요저녁예배" },
+  { slug: "morning", code: "dawn_daily", name: "새벽예배", section: "tv", kind: "video", blurb: "매일 아침 드리는 새벽예배 말씀" },
   { slug: "special", code: "worship01_4", name: "특별집회", section: "tv", kind: "video", blurb: "금요성령집회와 특별집회 말씀" },
   { slug: "youth", code: "worship01_5", name: "청년예배설교", section: "tv", kind: "video", blurb: "청년부 주일예배 말씀" },
   { slug: "tuesday", code: "worship01_7", name: "화요전도예배", section: "tv", kind: "video", blurb: "행복전도대와 함께하는 화요전도예배" },

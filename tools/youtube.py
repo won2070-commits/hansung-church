@@ -16,7 +16,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='repla
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHANNEL = 'UCwg1mSaYYvY4zzxyCnjgo7A'          # 한성교회 Happy People
 FEED = f'https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}'
-SERMON = {'worship01_1','worship01_2','worship01_3','worship01_4','worship01_5','worship01_7','special02'}  # 설교자·성경을 적는 게시판
+SERMON = {'worship01_1','worship01_2','worship01_3','worship01_4','worship01_5','worship01_7','special02','dawn_daily'}  # 설교자·성경을 적는 게시판
 NEW_SEQ_FROM = 900000000                       # 새 글 번호는 여기서부터 (옛 게시판 번호와 겹치지 않게)
 
 # 위에서부터 먼저 맞는 규칙을 쓴다. (정규식, 게시판 code, 게시판 이름)
@@ -33,11 +33,11 @@ RULES = [
  (r'^\[한성교회 주일예배',            'worship01_1', '주일설교'),
  (r'화요전도예배',                    'worship01_7', '화요전도예배'),
  (r'특별새벽기도회',                  'worship01_4', '특별집회'),   # 2022년 뒤로 특새도 특별집회에 넣는다
+ (r'새벽예배',                        'dawn_daily',  '새벽예배'),
  (r'(성탄|부활|추수감사|송구영신|신년).{0,6}예배', 'worship01_4', '특별집회'),
 ]
 # 일부러 넣지 않는 것 (게시판이 없거나 홈페이지에 올리던 것이 아니다)
 SKIP = [
- (r'새벽예배',            '새벽예배는 게시판이 없다'),
  (r'#한성교회|#shorts',   '쇼츠'),
  (r'발표회|예배 안내|예고', '게시판에 올리던 것이 아니다'),
 ]
@@ -100,7 +100,9 @@ ROLE = r'목사|전도사|강도사|선교사|사모|간사|장로|집사|권사
 def preacher(title):
     """제목 뒤쪽, 마지막 밑줄 다음의 사람. 「이정규 목사 (시광교회 담임)」처럼 괄호 설명까지 그대로 쓴다."""
     t = re.sub(DATE_TAIL, '', title.strip()).strip()
-    if '_' not in t: return ''
+    if '_' not in t:                       # 새벽예배처럼 밑줄 없이 끝에 이름이 오는 제목
+        m = re.search(r'([가-힣]{2,4}\s*(?:' + ROLE + r'))\s*$', t)
+        return re.sub(r'\s+', ' ', m.group(1)) if m else ''
     tail = t.rsplit('_', 1)[1].strip()
     if not tail or len(tail) > 60: return ''
     if not re.search(r'[가-힣]', tail): return ''
