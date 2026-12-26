@@ -19,7 +19,18 @@ FEED = f'https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}'
 SERMON = {'worship01_1','worship01_2','worship01_3','worship01_4','worship01_5','worship01_7','special02','dawn_daily'}  # 설교자·성경을 적는 게시판
 NEW_SEQ_FROM = 900000000                       # 새 글 번호는 여기서부터 (옛 게시판 번호와 겹치지 않게)
 
-# 위에서부터 먼저 맞는 규칙을 쓴다. (정규식, 게시판 code, 게시판 이름)
+# 제목 틀 하나:  [예배이름] 설교제목 (성경구절)_설교자_날짜
+# 대괄호 안이 아래 이름이면 바로 그 게시판으로 간다. 이것이 앞으로 쓸 틀이다.
+NAMES = {
+ '주일설교': 'worship01_1', '새벽예배': 'dawn_daily',
+ '수요오전예배': 'worship01_3', '수요저녁예배': 'worship01_3', '수요예배': 'worship01_3',
+ '특별집회': 'worship01_4', '금요성령집회': 'worship01_4', '특별새벽기도회': 'worship01_4',
+ '청년예배': 'worship01_5', '화요전도예배': 'worship01_7',
+ '주일찬양': 'worship02_1', '금요찬양': 'worship02_2', '찬양대': 'worship02_3',
+}
+
+# 지금까지 쓰던 제목도 그대로 받는다. 위에서부터 먼저 맞는 규칙을 쓴다.
+# (정규식, 게시판 code, 게시판 이름)
 RULES = [
  (r'주일예배실황.*찬양',              'worship02_1', '주일찬양'),
  (r'찬양대\s*\(',                     'worship02_3', '찬양대'),
@@ -60,6 +71,9 @@ def feed(url=FEED):
 
 def where(title):
     """제목으로 게시판 고르기. (code, 이름) 또는 (None, 건너뛰는 까닭)"""
+    m = re.match(r'\s*\[\s*([^\]]+?)\s*\]', title)       # 맨 앞 대괄호 안이 예배 이름이면 그 게시판
+    if m and m.group(1) in NAMES:
+        return NAMES[m.group(1)], m.group(1)
     for pat, why in SKIP:
         if re.search(pat, title): return None, why
     for pat, code, name in RULES:
