@@ -4,7 +4,12 @@
 import re, json, html, os, sys, time, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
-BASE = 'https://www.hansungchurch.com'
+SITE = 'www.hansungchurch.com'
+# 2026-12-26: hansungchurch.com 주소가 새 홈페이지로 넘어갔다. 옛 홈페이지는 12/31까지
+# 서버(112.175.92.56)에 그대로 살아 있으므로, 주소 대신 그 서버로 직접 붙어서 받는다.
+# 끄려면 환경변수 HANSUNG_OLD_IP 를 빈 값으로 둔다.
+OLD_IP = os.environ.get('HANSUNG_OLD_IP', '112.175.92.56')
+BASE = f'http://{OLD_IP}' if OLD_IP else f'https://{SITE}'
 CUTOFF = '2025-01-01'
 MIN_POSTS = 20
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,8 +30,9 @@ def get(url, binary=False, tries=5):
     for i in range(tries):
         try:
             h = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'}
+            if OLD_IP: h['Host'] = SITE          # IP로 붙을 때는 어느 사이트인지 알려 줘야 한다
             if 'download.asp' in url:  # 첨부는 Referer 없으면 403
-                h['Referer'] = BASE + '/EZ/rb/'
+                h['Referer'] = f'https://{SITE}/EZ/rb/'
             req = urllib.request.Request(url, headers=h)
             raw = urllib.request.urlopen(req, timeout=30).read()
             if binary: return raw
