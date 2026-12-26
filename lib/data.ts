@@ -80,6 +80,24 @@ export function site(): Site {
 }
 
 /** 홈 화면용: 여러 게시판에서 최신 글을 날짜순으로 */
+/** 직분을 뗀 이름. 「민상덕 목사」 -> 「민상덕」 */
+export const plainName = (n: string) =>
+  n.replace(/\s*(원로목사|담임목사|부목사|목사|강도사|전도사|선교사|간사|장로|권사|집사|사모|교수|대표|원장|소장|부사장)\s*$/, "").trim();
+
+/** 설교·찬양 게시판을 통틀어 그 사람이 맡은 글 */
+export function byPerson(name: string): { post: Post; meta: BoardMeta }[] {
+  const key = plainName(name);
+  if (!key) return [];
+  const out: { post: Post; meta: BoardMeta }[] = [];
+  for (const m of BOARDS.filter((b) => b.section === "tv")) {
+    for (const post of board(m.slug).posts) {
+      const who = niceTitle(post, m).who || post.preacher;
+      if (who.includes(key)) out.push({ post, meta: m });
+    }
+  }
+  return out.sort((a, b) => (a.post.date < b.post.date ? 1 : -1));
+}
+
 export function latest(slugs: string[], n: number) {
   return slugs
     .flatMap((s) => board(s).posts.slice(0, n).map((p) => ({ p, meta: BOARDS.find((b) => b.slug === s)! })))

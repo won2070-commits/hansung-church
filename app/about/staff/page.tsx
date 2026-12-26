@@ -1,12 +1,11 @@
 import Link from "next/link";
 import PageHero, { Wrap } from "@/components/PageHero";
-import { asset, BOARDS, site, href, type Person } from "@/lib/data";
+import { asset, site, plainName, type Person } from "@/lib/data";
 
 export const metadata = { title: "섬기는이들" };
 
 function Card({ m, big }: { m: Person; big?: boolean }) {
-  const b = m.sermons && BOARDS.find((x) => x.code === m.sermons!.board);
-  const plain = m.name.replace(/\s*(원로목사|담임목사|목사|강도사|전도사|간사)$/, "");
+  const plain = plainName(m.name);
   return (
     <li className="group" data-reveal>
       <div className={`mx-auto aspect-square overflow-hidden rounded-full bg-ghost ${big ? "w-[min(70vw,280px)]" : "w-full max-w-[220px]"}`}>
@@ -17,7 +16,7 @@ function Card({ m, big }: { m: Person; big?: boolean }) {
         <p className={`font-bold tracking-[-0.03em] ${big ? "text-2xl" : "text-lg"}`}>{m.name}</p>
         <p className="mt-1 text-sm text-slate">{m.role}</p>
         {m.email && <a href={`mailto:${m.email}`} className="mt-1 block truncate text-[13px] text-slate/80 hover:text-orange" style={{ fontFamily: "var(--font-display)" }}>{m.email}</a>}
-        {b && <Link href={`${href(b)}?q=${encodeURIComponent(plain)}`} className="mt-3 inline-flex rounded-full border border-ink/15 px-3.5 py-1.5 text-[13px] font-bold hover:border-orange hover:text-orange">설교 영상</Link>}
+        <Link href={`/tv/preacher/${encodeURIComponent(plain)}/`} className="mt-3 inline-flex rounded-full border border-ink/15 px-3.5 py-1.5 text-[13px] font-bold hover:border-orange hover:text-orange">설교 영상</Link>
       </div>
     </li>
   );

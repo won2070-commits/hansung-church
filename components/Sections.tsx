@@ -4,7 +4,7 @@ import PageHero, { Wrap } from "./PageHero";
 import BoardList, { type Item } from "./BoardList";
 import LiveList from "./LiveList";
 import { ArrowUpRight, Download, Play } from "./Icons";
-import { BOARDS, board, boardsOf, cover, fmtDate, href, niceTitle, asset, ytThumb, type Section, type BoardMeta, type Post } from "@/lib/data";
+import { BOARDS, board, boardsOf, cover, fmtDate, href, niceTitle, asset, ytThumb, byPerson, plainName, site, type Section, type BoardMeta, type Post, type Person } from "@/lib/data";
 import { bookOf } from "@/lib/bible";
 
 const toItem = (p: Post, m: BoardMeta): Item => {
@@ -133,6 +133,43 @@ export function BoardPage({ section, slug }: { section: Section; slug: string })
         </div>
       </PageHero>
       <Wrap className="pb-32"><LiveList code={m.code} name={m.name} items={items} kind={m.kind} filters={m.section === "tv"} /></Wrap>
+    </>
+  );
+}
+
+/** 섬기는 이들 한 사람 한 쪽씩 */
+export function preacherParams() {
+  const s = site();
+  const names = [...s.pastors, ...s.stewards].flatMap((g) => g.members).map((m) => plainName(m.name));
+  return [...new Set(names)].filter(Boolean).map((name) => ({ name }));
+}
+
+export function PreacherPage({ name }: { name: string }) {
+  const s = site();
+  const all: Person[] = [...s.pastors, ...s.stewards].flatMap((g) => g.members);
+  const me = all.find((m) => plainName(m.name) === name);
+  if (!me) notFound();
+  const rows = byPerson(name);
+  const items: Item[] = rows.map(({ post, meta }) => toItem(post, meta));
+  return (
+    <>
+      <PageHero en="Hansung TV" ghost="WATCH" title={me.name} desc={me.role}
+        crumbs={[["한성TV", "/tv/"], ["섬기는이들", "/about/staff/"], [me.name, `/tv/preacher/${name}/`]]}>
+        <div className="flex items-center gap-5">
+          <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-ghost sm:h-24 sm:w-24">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(me.photo)} alt="" className="h-full w-full object-cover object-top" />
+          </div>
+          <p className="text-sm text-slate">
+            {items.length ? <>한성교회에 올라온 영상 <b className="text-ink">{items.length}편</b></> : "아직 올라온 영상이 없습니다."}
+          </p>
+        </div>
+      </PageHero>
+      <Wrap className="pb-32">
+        {items.length
+          ? <BoardList items={items} kind="video" filters />
+          : <p className="border-t border-dust py-20 text-center text-slate">영상이 올라오면 이 자리에 쌓입니다.</p>}
+      </Wrap>
     </>
   );
 }
