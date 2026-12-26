@@ -10,7 +10,7 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false   # 배포 중에 취소하면 Pages 쪽에 배포가 남아 다음 것이 막힌다
 jobs:
   build:
     runs-on: ubuntu-latest
