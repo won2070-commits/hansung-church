@@ -7,7 +7,7 @@ import { MENU } from "@/lib/boards";
 import { MINISTRIES } from "@/lib/ministries";
 import { ArrowUpRight } from "./Icons";
 
-const TOP: [string, string][] = [["교회안내", "/about/"], ["부서", "/ministries/"], ["한성TV", "/tv/"], ["한성LIFE", "/life/"], ["생방송", "/live/"]];
+const TOP: [string, string][] = [["교회안내", "/about/"], ["부서", "/ministries/"], ["한성TV", "/tv/"], ["한성LIFE", "/life/"], ["생방송", "/live/"], ["H-빌리지", "https://hansung-h-village.netlify.app/"]];
 
 // 대메뉴에 마우스를 올리면 펼쳐지는 소메뉴. 전체 메뉴(MENU)와 부서 목록을 그대로 쓴다.
 const SUB: Record<string, [string, string][]> = {
@@ -45,7 +45,11 @@ export default function Nav() {
               const sub = SUB[h];
               return (
                 <li key={h} className="group relative flex h-16 items-center">
-                  <Link href={h} className={`px-4 py-2 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-orange-light ${path?.startsWith(h) ? "bg-orange-light" : ""}`}>{t}</Link>
+                  {h.startsWith("http") ? (
+                    <a href={h} target="_blank" rel="noopener" className="inline-flex items-center gap-1 px-4 py-2 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-orange-light">{t}<ArrowUpRight size={12} /></a>
+                  ) : (
+                    <Link href={h} className={`px-4 py-2 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-orange-light ${path?.startsWith(h) ? "bg-orange-light" : ""}`}>{t}</Link>
+                  )}
                   {sub && (
                     <div className="invisible absolute left-0 top-full z-10 w-56 border border-ink bg-canvas opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                       <ul>
@@ -84,9 +88,15 @@ export default function Nav() {
               <ul className="space-y-1">
                 {g.items.map(([t, h]) => (
                   <li key={h}>
-                    <Link href={h} className="group flex items-center justify-between border-b border-white/10 py-3 text-lg text-canvas/80 transition-colors hover:text-orange-light">
-                      {t}<ArrowUpRight className="opacity-0 transition-opacity group-hover:opacity-100" />
-                    </Link>
+                    {h.startsWith("http") ? (
+                      <a href={h} target="_blank" rel="noopener" className="group flex items-center justify-between border-b border-white/10 py-3 text-lg text-canvas/80 transition-colors hover:text-orange-light">
+                        {t}<ArrowUpRight className="opacity-60 transition-opacity group-hover:opacity-100" />
+                      </a>
+                    ) : (
+                      <Link href={h} className="group flex items-center justify-between border-b border-white/10 py-3 text-lg text-canvas/80 transition-colors hover:text-orange-light">
+                        {t}<ArrowUpRight className="opacity-0 transition-opacity group-hover:opacity-100" />
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
