@@ -1,0 +1,61 @@
+# 한성교회 유튜브에 올라온 새 영상을 게시판에 넣고, 바뀌면 사이트를 다시 올린다.
+# 하루 네 번(한국시간 11시·15시·19시·23시) 돈다. 손으로 돌리려면 Actions 탭에서 Run workflow.
+name: 유튜브에서 새 영상 가져오기
+on:
+  schedule:
+    - cron: '0 2,6,10,14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 유튜브에서 새 영상 읽기
+        id: pull
+        run: |
+          python tools/youtube.py
+          if [ -n "$(git status --porcelain data)" ]; then
+            echo "changed=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "새로 넣은 것이 없어 여기서 멈춘다."
+          fi
+
+      - name: 게시판에 넣은 것 올리기
+        if: steps.pull.outputs.changed == 'yes'
+        run: |
+          git config user.name  "한성교회 홈페이지"
+          git config user.email "noreply@hansungchurch.com"
+          git add data
+          git commit -m "유튜브 새 영상 $(date -u -d '+9 hours' '+%Y-%m-%d %H:%M')"
+          git push
+
+      - uses: actions/setup-node@v4
+        if: steps.pull.outputs.changed == 'yes'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: steps.pull.outputs.changed == 'yes'
+      - run: npm run build
+        if: steps.pull.outputs.changed == 'yes'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pull.outputs.changed == 'yes'
+        with:
+          path: out
+      - id: deployment
+        if: steps.pull.outputs.changed == 'yes'
+        uses: actions/deploy-pages@v4
