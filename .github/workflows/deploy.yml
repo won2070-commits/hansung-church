@@ -32,12 +32,24 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # 앞 배포가 Pages 쪽에서 끝나지 않으면 400이 난다. 끝날 때까지 기다렸다 다시 한다.
       - id: deployment
         uses: actions/deploy-pages@v4
-        continue-on-error: true          # 앞 배포가 아직 끝나지 않았으면 400이 난다
-      - name: 앞 배포를 기다렸다 한 번 더
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 180
+      - id: try2
         if: steps.deployment.outcome == 'failure'
-        run: sleep 90
-      - id: deployment2
-        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure' && steps.try2.outcome == 'failure'
+        run: sleep 300
+      - id: try3
+        if: steps.deployment.outcome == 'failure' && steps.try2.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure' && steps.try2.outcome == 'failure' && steps.try3.outcome == 'failure'
+        run: sleep 420
+      - id: try4
+        if: steps.deployment.outcome == 'failure' && steps.try2.outcome == 'failure' && steps.try3.outcome == 'failure'
         uses: actions/deploy-pages@v4

@@ -60,9 +60,14 @@ jobs:
         if: steps.pull.outputs.changed == 'yes'
         uses: actions/deploy-pages@v4
         continue-on-error: true          # 앞 배포가 아직 끝나지 않았으면 400이 난다
-      - name: 앞 배포를 기다렸다 한 번 더
+      - if: steps.pull.outputs.changed == 'yes' && steps.deployment.outcome == 'failure'
+        run: sleep 180
+      - id: try2
         if: steps.pull.outputs.changed == 'yes' && steps.deployment.outcome == 'failure'
-        run: sleep 90
-      - id: deployment2
-        if: steps.pull.outputs.changed == 'yes' && steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.pull.outputs.changed == 'yes' && steps.deployment.outcome == 'failure' && steps.try2.outcome == 'failure'
+        run: sleep 300
+      - id: try3
+        if: steps.pull.outputs.changed == 'yes' && steps.deployment.outcome == 'failure' && steps.try2.outcome == 'failure'
         uses: actions/deploy-pages@v4
