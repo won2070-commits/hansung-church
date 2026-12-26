@@ -4,9 +4,18 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import { MENU } from "@/lib/boards";
+import { MINISTRIES } from "@/lib/ministries";
 import { ArrowUpRight } from "./Icons";
 
 const TOP: [string, string][] = [["교회안내", "/about/"], ["부서", "/ministries/"], ["한성TV", "/tv/"], ["한성LIFE", "/life/"], ["생방송", "/live/"]];
+
+// 대메뉴에 마우스를 올리면 펼쳐지는 소메뉴. 전체 메뉴(MENU)와 부서 목록을 그대로 쓴다.
+const SUB: Record<string, [string, string][]> = {
+  "/about/": MENU[0].items,
+  "/ministries/": MINISTRIES.map((m) => [m.name, `/ministries/#${m.id}`] as [string, string]),
+  "/tv/": MENU[1].items,
+  "/life/": MENU[2].items,
+};
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -32,11 +41,25 @@ export default function Nav() {
         <nav aria-label="주요 메뉴" className="mx-auto flex h-16 max-w-[1280px] items-center justify-between border border-ink bg-canvas/95 pl-5 pr-2 backdrop-blur-md sm:pl-7">
           <Link href="/" aria-label="한성교회 홈"><Logo className="h-8 sm:h-10" /></Link>
           <ul className="hidden items-center gap-1 lg:flex">
-            {TOP.map(([t, h]) => (
-              <li key={h}>
-                <Link href={h} className={`px-4 py-2 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-orange-light ${path?.startsWith(h) ? "bg-orange-light" : ""}`}>{t}</Link>
-              </li>
-            ))}
+            {TOP.map(([t, h]) => {
+              const sub = SUB[h];
+              return (
+                <li key={h} className="group relative flex h-16 items-center">
+                  <Link href={h} className={`px-4 py-2 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-orange-light ${path?.startsWith(h) ? "bg-orange-light" : ""}`}>{t}</Link>
+                  {sub && (
+                    <div className="invisible absolute left-0 top-full z-10 w-56 border border-ink bg-canvas opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                      <ul>
+                        {sub.map(([st, sh]) => (
+                          <li key={sh}>
+                            <Link href={sh} className="block border-b border-ink/10 px-4 py-2.5 text-[13px] font-bold tracking-[-0.01em] last:border-b-0 hover:bg-orange-light">{st}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <div className="flex items-center gap-2">
             <Link href="/newcomer/" className="pill pill-orange hidden !py-2.5 text-sm sm:inline-flex">새가족 등록</Link>
